@@ -1,9 +1,12 @@
-import json
 import requests
 from pathlib import Path
 
 from config import OLLAMA_URL, MODEL_NAME
 
+
+# ============================================================
+# Repository Paths
+# ============================================================
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -15,12 +18,18 @@ PROMPTS = (
     / PROMPT_SET
 )
 
-print("\nPrompt Directory:")
-print(PROMPTS)
-print()
-
 INPUTS = ROOT / "example-inputs"
 OUTPUTS = ROOT / "example-outputs"
+
+
+# ============================================================
+# Startup Information
+# ============================================================
+
+print("\n============================================================")
+print("Maximo AI Cookbook")
+print("Chapter 01 - Work Log Enhancement")
+print("============================================================")
 
 print("\nROOT:")
 print(ROOT)
@@ -33,12 +42,33 @@ print(INPUTS)
 
 print("\nOUTPUTS:")
 print(OUTPUTS)
-print()
 
+print("\nMODEL:")
+print(MODEL_NAME)
+
+print("\n============================================================\n")
+
+
+# ============================================================
+# Utility Functions
+# ============================================================
 
 def load_file(path):
-    return path.read_text(encoding="utf-8")
+    return path.read_text(
+        encoding="utf-8"
+    )
 
+
+def save_file(path, content):
+    path.write_text(
+        content,
+        encoding="utf-8"
+    )
+
+
+# ============================================================
+# Prompt Builder
+# ============================================================
 
 def build_prompt(notes):
 
@@ -59,11 +89,7 @@ def build_prompt(notes):
         notes
     )
 
-    print("\nUSER PROMPT AFTER REPLACEMENT:\n")
-    print(user_prompt)
-    print()
-
-    return f"""
+    prompt = f"""
 {system_prompt}
 
 {examples}
@@ -71,6 +97,12 @@ def build_prompt(notes):
 {user_prompt}
 """
 
+    return prompt
+
+
+# ============================================================
+# Ollama Interface
+# ============================================================
 
 def ask_ollama(prompt):
 
@@ -83,48 +115,50 @@ def ask_ollama(prompt):
     response = requests.post(
         OLLAMA_URL,
         json=payload,
-        timeout=120
+        timeout=300
     )
 
     response.raise_for_status()
 
-    return response.json()["response"]
+    result = response.json()
 
+    return result["response"]
+
+
+# ============================================================
+# File Processing
+# ============================================================
 
 def process_file(input_file):
 
-    print("\nProcessing:")
-    print(input_file)
-    print()
+    print("\n------------------------------------------------------------")
+    print(f"Processing: {input_file.name}")
+    print("------------------------------------------------------------")
 
     notes = load_file(input_file)
 
     prompt = build_prompt(notes)
 
-    print("\n========== PROMPT ==========\n")
-    print(prompt)
-    print("\n============================\n")
-
     result = ask_ollama(prompt)
-
-    print("\n========== MODEL OUTPUT ==========\n")
-    print(result)
-    print("\n==================================\n")
 
     output_file = OUTPUTS / input_file.name.replace(
         "input",
         "output"
     )
 
-    output_file.write_text(
-        result,
-        encoding="utf-8"
+    save_file(
+        output_file,
+        result
     )
 
-    print(
-        f"Created: {output_file}"
-    )
+    print(f"Created: {output_file.name}")
 
+    return True
+
+
+# ============================================================
+# Main
+# ============================================================
 
 def main():
 
@@ -132,14 +166,51 @@ def main():
         exist_ok=True
     )
 
-    print("Looking for input files...")
-    print(INPUTS)
-    print(list(INPUTS.glob("*.txt")))
+    input_files = sorted(
+        INPUTS.glob("input-*.txt")
+    )
 
-    for input_file in INPUTS.glob("*.txt"):
-    process_file(input_file)
+    print(f"Found {len(input_files)} test case(s).\n")
 
-    process_file(input_file)
+    if len(input_files) == 0:
+
+        print(
+            "ERROR: No input files found."
+        )
+
+        return
+
+    successful = 0
+
+    for input_file in input_files:
+
+        try:
+
+            process_file(
+                input_file
+            )
+
+            successful += 1
+
+        except Exception as e:
+
+            print(
+                f"\nERROR processing "
+                f"{input_file.name}"
+            )
+
+            print(str(e))
+
+    print("\n============================================================")
+    print("RUN COMPLETE")
+    print("============================================================")
+    print(
+        f"Successful: {successful}"
+    )
+    print(
+        f"Failed: {len(input_files) - successful}"
+    )
+    print("============================================================\n")
 
 
 if __name__ == "__main__":
