@@ -1,0 +1,5 @@
+Based on the maintenance notes, I recommend the following Failure Codes:
+
+Problem: HIGH_CURRENT
+Cause: MISALIGNMENT
+Remedy: ADJUSTED

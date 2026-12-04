@@ -1,0 +1,3 @@
+Generator would not start.
+Battery connections cleaned.
+Started okay.

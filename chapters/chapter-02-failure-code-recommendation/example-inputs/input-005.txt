@@ -1,0 +1,4 @@
+Motor drawing high amps.
+Alignment checked.
+Motor realigned.
+Current reduced.

@@ -1,0 +1,55 @@
+Analyze the maintenance notes and recommend the most appropriate Failure Codes.
+
+Use ONLY the codes provided in the Failure Hierarchy.
+
+If the cause cannot be determined from the notes, select:
+
+UNKNOWN
+
+Failure Hierarchy
+
+Problem Codes
+
+LEAK
+VIBRATION
+NO_START
+OVERHEAT
+NOISE
+TRIP
+HIGH_CURRENT
+LOW_PRESSURE
+FLOW_RESTRICTION
+PM_ACTIVITY
+STICKING
+ALARM
+FAILURE
+
+Cause Codes
+
+SEAL_FAILURE
+BEARING_FAILURE
+MISALIGNMENT
+LOOSE_HARDWARE
+DIRTY_CONNECTION
+LACK_OF_LUBRICATION
+BLOCKAGE
+UNKNOWN
+NORMAL_PM
+OVERLOAD
+
+Remedy Codes
+
+REPLACED
+ADJUSTED
+TIGHTENED
+CLEANED
+LUBRICATED
+RESET
+CLEARED
+INSPECTED
+PM_COMPLETED
+NONE
+
+Maintenance Notes
+
+{{TECHNICIAN_NOTES}}

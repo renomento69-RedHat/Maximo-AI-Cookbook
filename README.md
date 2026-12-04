@@ -1,724 +1,378 @@
-\# Maximo AI Cookbook
+# Maximo AI Cookbook
 
+### Practical AI Patterns for Enterprise Asset Management
 
+![Status](https://img.shields.io/badge/status-active%20development-brightgreen)
+![Chapters](https://img.shields.io/badge/chapters-10%20planned-blue)
+![Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python)
+![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)
+![Llama3](https://img.shields.io/badge/model-Llama%203-orange)
+![Maximo](https://img.shields.io/badge/EAM-IBM%20Maximo-1261FE)
+![AWS](https://img.shields.io/badge/AWS-roadmap-FF9900?logo=amazonaws)
+![Portfolio](https://img.shields.io/badge/project-portfolio-gold)
 
-\### Practical AI Patterns for Enterprise Asset Management
+A portfolio project exploring practical applications of Artificial Intelligence within Enterprise Asset Management (EAM) environments, with a primary focus on IBM Maximo.
 
+The Maximo AI Cookbook is a collection of working AI prototypes, evaluation frameworks, implementation patterns, and lessons learned from applying AI to real maintenance and asset-management problems.
 
+Unlike product demonstrations and marketing presentations, this repository focuses on practical business value, reproducible implementations, measurable outcomes, and real-world maintenance workflows.
 
-!\[Status](https://img.shields.io/badge/status-active%20development-brightgreen)
+---
 
-!\[Chapters](https://img.shields.io/badge/chapters-10%20planned-blue)
+# Table of Contents
 
-!\[Python](https://img.shields.io/badge/python-3.12+-3776AB?logo=python)
+- [Project Vision](#project-vision)
+- [Project Goals](#project-goals)
+- [Guiding Principles](#guiding-principles)
+- [Current Technology Stack](#current-technology-stack)
+- [Cookbook Chapters](#cookbook-chapters)
+  - [Chapter 1: AI Work Log Enhancement](#chapter-1-ai-work-log-enhancement)
+  - [Planned Chapters](#planned-chapters)
+- [Repository Structure](#repository-structure)
+- [Future Roadmap](#future-roadmap)
+- [Target Audience](#target-audience)
+- [Why This Project Matters](#why-this-project-matters)
+- [Disclaimer](#disclaimer)
+- [Author](#author)
 
-!\[Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black)
+---
 
-!\[Llama3](https://img.shields.io/badge/model-Llama%203-orange)
+# Project Vision
 
-!\[Maximo](https://img.shields.io/badge/EAM-IBM%20Maximo-1261FE)
+For decades, Enterprise Asset Management systems have focused on collecting maintenance data.
 
-!\[AWS](https://img.shields.io/badge/AWS-roadmap-FF9900?logo=amazonaws)
-
-!\[Portfolio](https://img.shields.io/badge/project-portfolio-gold)
-
-
-
-A portfolio project exploring how Large Language Models (LLMs), Vector Search, Retrieval-Augmented Generation (RAG), and Cloud AI Services can improve maintenance management workflows in IBM Maximo and other Enterprise Asset Management platforms.
-
-
-
-The Maximo AI Cookbook is a collection of practical, real-world artificial intelligence use cases designed specifically for Enterprise Asset Management (EAM) systems.
-
-
-
-Unlike product demonstrations and marketing presentations, this repository focuses on reproducible implementations, measurable business value, and working prototypes that maintenance organizations can evaluate and adapt.
-
-
-
-\---
-
-
-
-\# Table of Contents
-
-
-
-\- \[Project Vision](#project-vision)
-
-\- \[Project Goals](#project-goals)
-
-\- \[Guiding Principles](#guiding-principles)
-
-\- \[Current Technology Stack](#current-technology-stack)
-
-\- \[Cookbook Chapters](#cookbook-chapters)
-
-&#x20; - \[Chapter 1: AI Work Log Enhancement](#chapter-1-ai-work-log-enhancement)
-
-&#x20; - \[Planned Chapters](#planned-chapters)
-
-\- \[Repository Structure](#repository-structure)
-
-\- \[Future Roadmap](#future-roadmap)
-
-\- \[Target Audience](#target-audience)
-
-\- \[Why This Project Matters](#why-this-project-matters)
-
-\- \[Disclaimer](#disclaimer)
-
-\- \[Author](#author)
-
-
-
-\---
-
-
-
-\# Project Vision
-
-
-
-For decades, Enterprise Asset Management platforms have focused on capturing maintenance information.
-
-
-
-Modern AI presents an opportunity to help organizations understand, enrich, and utilize that information more effectively.
-
-
+Modern AI presents an opportunity to help organizations capture, organize, classify, and utilize maintenance information more effectively.
 
 The objective of this project is not to replace maintenance professionals.
 
+The primary objective is to reduce administrative effort and allow maintenance professionals to focus on maintaining equipment rather than performing repetitive documentation and data-entry activities.
 
+By assisting technicians, planners, reliability engineers, supervisors, and administrators, AI can help organizations preserve operational knowledge while reducing friction between work performed and information captured.
 
-The objective is to reduce friction between work performed and knowledge captured.
+---
 
-
-
-By assisting technicians, planners, reliability engineers, and supervisors with documentation, classification, search, and analysis tasks, AI can help organizations preserve expertise while reducing administrative effort.
-
-
-
-\---
-
-
-
-\# Project Goals
-
-
+# Project Goals
 
 This project seeks to answer the following questions:
 
+- Can AI reduce maintenance administration effort?
+- Can AI improve maintenance documentation quality?
+- Can AI assist with classification and coding activities?
+- Can AI simplify asset onboarding processes?
+- Can AI improve PM coverage and maintenance planning?
+- Can historical maintenance knowledge become easier to discover?
+- Can organizations implement AI solutions using affordable technologies?
+- Can practical AI solutions be built using Maximo and open-source tools?
 
+Every chapter explores one business problem through a working implementation and documented evaluation.
 
-\- Can AI improve maintenance documentation quality?
+---
 
-\- Can AI reduce technician data-entry burden?
+# Guiding Principles
 
-\- Can historical maintenance knowledge become easier to discover?
-
-\- Can AI assist with failure classification and coding?
-
-\- Can vector search improve maintenance troubleshooting?
-
-\- Can organizations implement AI solutions without expensive proprietary software?
-
-
-
-Every chapter attempts to answer one of these questions through a practical implementation and evaluation.
-
-
-
-\---
-
-
-
-\# Guiding Principles
-
-
-
-\## Solve Business Problems First
-
-
+## Solve Business Problems First
 
 Technology exists to solve operational problems.
 
+Every chapter begins with a maintenance or asset-management challenge rather than a technology selection.
 
+---
 
-Every chapter begins with a maintenance or asset-management problem rather than a technology selection.
+## Favor Practical Solutions
 
+This repository prioritizes approaches that organizations can realistically implement using affordable and accessible technologies.
 
+---
 
-\---
-
-
-
-\## Favor Practical Solutions
-
-
-
-This repository prioritizes solutions that organizations can realistically implement using affordable and accessible technologies.
-
-
-
-\---
-
-
-
-\## Demonstrate Working Examples
-
-
+## Demonstrate Working Examples
 
 Concepts are useful.
 
-
-
 Working prototypes are better.
-
-
 
 Each chapter includes:
 
+- Business problem
+- Solution architecture
+- Source code
+- Prompt engineering
+- Example data
+- Evaluation results
+- Lessons learned
 
+---
 
-\- Business problem
-
-\- Solution architecture
-
-\- Source code
-
-\- Prompt engineering
-
-\- Example data
-
-\- Evaluation results
-
-\- Lessons learned
-
-
-
-\---
-
-
-
-\## Measure Results
-
-
+## Measure Results
 
 AI should not be deployed simply because it is interesting.
 
-
-
 Each use case should demonstrate measurable value such as:
 
+- Reduced documentation effort
+- Reduced data-entry effort
+- Improved data quality
+- Improved maintenance planning
+- Improved consistency
+- Better knowledge retention
 
+---
 
-\- Reduced documentation effort
-
-\- Improved data quality
-
-\- Faster information retrieval
-
-\- Improved maintenance planning
-
-\- Increased knowledge retention
-
-
-
-\---
-
-
-
-\# Current Technology Stack
-
-
+# Current Technology Stack
 
 Current implementation:
 
-
-
-\- IBM Maximo 7.6.1.3
-
-\- Python
-
-\- Ollama
-
-\- Llama 3
-
-\- Git
-
-\- GitHub
-
-\- Windows
-
-
+- IBM Maximo 7.6.1.3
+- Python
+- Ollama
+- Llama 3
+- Git
+- GitHub
+- Windows
 
 Planned technologies:
 
+- AWS Bedrock
+- Amazon OpenSearch
+- Vector Databases
+- Retrieval-Augmented Generation (RAG)
+- Microsoft Azure AI Services
+- IBM watsonx
+- IBM Maximo Application Suite (MAS)
 
+---
 
-\- AWS Bedrock
+# Cookbook Chapters
 
-\- Amazon OpenSearch
+## Chapter 1: AI Work Log Enhancement
 
-\- Vector Databases
+**Status:** ✅ Complete
 
-\- Retrieval-Augmented Generation (RAG)
+### Business Problem
 
-\- Microsoft Azure AI Services
+Maintenance work logs are frequently brief, inconsistent, and difficult to use for future troubleshooting and analysis.
 
-\- IBM watsonx
+### Objective
 
-\- IBM Maximo Application Suite (MAS)
+Determine whether AI can improve maintenance documentation quality while reducing the effort required to create useful work logs.
 
+### Approach
 
+A local AI workflow was developed using:
 
-\---
+- Ollama
+- Llama 3
+- Python
+- Prompt engineering
+- Few-shot examples
+- Automated test execution
 
+### Results
 
+Testing demonstrated that AI can significantly improve:
 
-\# Cookbook Chapters
+- Readability
+- Consistency
+- Professional tone
+- Documentation quality
 
+Testing also revealed that models may introduce unsupported assumptions when examples and instructions conflict.
 
+### Key Finding
 
-\## Chapter 1: AI Work Log Enhancement
+The most important lesson learned was:
 
+> When prompt instructions and examples conflict, model behavior may be influenced more strongly by examples than by the rules.
 
+Refining example data produced substantially greater improvement than simply adding additional prompt restrictions.
 
-\*\*Status:\*\* Prototype Complete
+### Final Assessment
 
+✅ Technical Success
 
+✅ Business Value Demonstrated
 
-\### Business Problem
+✅ Prompt Engineering Lessons Captured
 
+✅ Chapter Complete
 
+---
 
-Maintenance work logs are often brief, incomplete, and inconsistent.
+## Planned Chapters
 
+### Chapter 2: Failure Code Recommendation
 
+**Status:** Next Planned Chapter
 
-Examples:
+Use AI-assisted classification to recommend Problem, Cause, and Remedy codes from existing Maximo Failure Hierarchies.
 
+---
 
+### Chapter 3: AI Asset Onboarding Assistant
 
-```text
+Extract asset information from equipment documentation and generate proposed Maximo asset records.
 
-Pump noisy.
+---
 
-Bearing replaced.
+### Chapter 4: Job Plan Recommendation Assistant
 
-Started okay.
+Match new assets to existing job plans or recommend creation of new job plans.
 
-```
+---
 
+### Chapter 5: PM Creation Assistant
 
+Generate preventive maintenance recommendations and PM candidates based on asset characteristics.
 
-These records provide limited value for future troubleshooting, reliability analysis, and regulatory compliance.
+---
 
+### Chapter 6: Assets Without PM Coverage
 
+Identify assets lacking preventive maintenance coverage and recommend corrective actions.
 
-\### AI Solution
+---
 
+### Chapter 7: Repair Similarity Search
 
+Use semantic search and vector technologies to identify historical repairs similar to current maintenance activities.
 
-Transform short technician notes into professional maintenance documentation while preserving the original meaning.
+---
 
+### Chapter 8: Root Cause Knowledge Explorer
 
+Allow maintenance personnel to search maintenance history using natural language.
 
-\### Example
+---
 
-
-
-Input:
-
-
-
-```text
-
-Pump noisy.
-
-Bearing replaced.
-
-Started okay.
-
-```
-
-
-
-Output:
-
-
-
-```text
-
-Excessive bearing noise was observed during inspection of the pump.
-
-
-
-The affected bearing was removed and replaced.
-
-
-
-Following completion of repair activities, the pump was restarted and tested under normal operating conditions.
-
-
-
-Equipment operated normally and was returned to service.
-
-```
-
-
-
-\### Accomplishments
-
-
-
-\- ✅ Git repository created
-
-\- ✅ Prompt engineering framework established
-
-\- ✅ Local LLM integration implemented
-
-\- ✅ Ollama integration completed
-
-\- ✅ Llama 3 model tested
-
-\- ✅ End-to-end prototype operational
-
-\- ✅ Chapter 1 documentation drafted
-
-
-
-\---
-
-
-
-\## Planned Chapters
-
-
-
-\### Chapter 2: Failure Code Recommendation
-
-
-
-Recommend problem, cause, and remedy codes based on technician notes and maintenance history.
-
-
-
-\---
-
-
-
-\### Chapter 3: Cause and Remedy Classification
-
-
-
-Automatically classify maintenance activities into standardized reliability categories.
-
-
-
-\---
-
-
-
-\### Chapter 4: Repair Similarity Search
-
-
-
-Use vector search and semantic retrieval to identify similar historical repairs.
-
-
-
-\---
-
-
-
-\### Chapter 5: Root Cause Knowledge Explorer
-
-
-
-Allow maintenance personnel to search historical maintenance records using natural language.
-
-
-
-\---
-
-
-
-\### Chapter 6: Job Plan Assistant
-
-
-
-Generate and improve maintenance job plans using AI-assisted recommendations.
-
-
-
-\---
-
-
-
-\### Chapter 7: PM Review Assistant
-
-
-
-Analyze preventive maintenance activities and identify optimization opportunities.
-
-
-
-\---
-
-
-
-\### Chapter 8: Asset Classification Assistant
-
-
-
-Improve consistency of asset classification across large equipment populations.
-
-
-
-\---
-
-
-
-\### Chapter 9: Inventory Description Standardization
-
-
+### Chapter 9: Inventory Description Standardization
 
 Normalize inventory descriptions and reduce duplicate inventory records.
 
+---
 
+### Chapter 10: Shift Handoff Summary Generator
 
-\---
+Generate operational summaries from completed work orders and maintenance activities.
 
+---
 
-
-\### Chapter 10: Shift Handoff Summary Generator
-
-
-
-Generate concise operational summaries from completed work orders and maintenance activities.
-
-
-
-\---
-
-
-
-\# Repository Structure
-
-
+# Repository Structure
 
 ```text
-
 Maximo-AI-Cookbook
-
 │
-
 ├── README.md
-
 │
-
 ├── chapters
-
 │   ├── chapter-01-worklog-enhancement
-
 │   ├── chapter-02-failure-code-recommendation
-
-│   ├── chapter-03-cause-remedy-classification
-
-│   ├── chapter-04-repair-similarity-search
-
+│   ├── chapter-03-asset-onboarding-assistant
+│   ├── chapter-04-job-plan-recommendation
 │   └── ...
-
 │
-
 ├── architectures
-
 │
-
 ├── docs
-
 │
-
 ├── presentations
-
 │
-
 ├── sample-data
-
 │
-
 ├── screenshots
-
 │
-
 ├── prompts
-
 │
-
 └── scripts
-
 ```
 
+---
 
+# Future Roadmap
 
-\---
+## Phase 1 - Local AI Prototypes
 
+- Build and validate use cases
+- Develop prompt libraries
+- Create evaluation methodologies
+- Establish baseline metrics
 
+## Phase 2 - Classification and Automation
 
-\# Future Roadmap
+- Failure code recommendation
+- Asset onboarding workflows
+- PM generation workflows
+- Job plan recommendation
 
+## Phase 3 - Semantic Search and RAG
 
+- Build maintenance knowledge search
+- Explore retrieval workflows
+- Evaluate vector database platforms
+- Implement document retrieval architectures
 
-\## Phase 1 - Local AI Prototypes
+## Phase 4 - Cloud Architectures
 
+- AWS Bedrock integration
+- OpenSearch integration
+- Cost and scalability analysis
+- Architecture comparisons
 
+## Phase 5 - Production Reference Architectures
 
-\- Build and validate use cases
+- Industry-specific patterns
+- Governance approaches
+- Deployment recommendations
+- Security considerations
 
-\- Develop prompt libraries
+---
 
-\- Create evaluation methodology
-
-\- Establish baseline metrics
-
-
-
-\## Phase 2 - Vector Search and RAG
-
-
-
-\- Build semantic maintenance search
-
-\- Explore maintenance knowledge retrieval
-
-\- Evaluate vector database platforms
-
-\- Implement document retrieval workflows
-
-
-
-\## Phase 3 - Cloud Architectures
-
-
-
-\- AWS Bedrock integration
-
-\- OpenSearch integration
-
-\- Cost and scalability analysis
-
-\- Architecture comparisons
-
-
-
-\## Phase 4 - Production Reference Architectures
-
-
-
-\- Industry-specific patterns
-
-\- End-to-end implementation guidance
-
-\- Deployment recommendations
-
-\- Governance and security considerations
-
-
-
-\---
-
-
-
-\# Target Audience
-
-
+# Target Audience
 
 This project is intended for:
 
+- Maintenance Managers
+- Reliability Engineers
+- Asset Managers
+- Maximo Consultants
+- Solution Architects
+- Data Analysts
+- AI Practitioners
+- Cloud Engineers
+- IT Managers
 
+---
 
-\- Maintenance Managers
-
-\- Reliability Engineers
-
-\- Asset Managers
-
-\- Maximo Consultants
-
-\- Solution Architects
-
-\- Data Analysts
-
-\- AI Practitioners
-
-\- Cloud Engineers
-
-\- IT Managers
-
-
-
-\---
-
-
-
-\# Why This Project Matters
-
-
+# Why This Project Matters
 
 Organizations have spent decades attempting to improve maintenance data quality through:
 
+- User training
+- Process changes
+- Compliance initiatives
+- System customization
 
+Yet many organizations continue to struggle with maintenance administration workloads, data quality issues, incomplete work histories, inconsistent coding, and missing preventive maintenance coverage.
 
-\- User training
+Artificial intelligence offers a new approach.
 
-\- Process changes
+Rather than asking maintenance personnel to become better administrators, organizations can use AI to reduce repetitive clerical effort while preserving operational knowledge.
 
-\- Compliance initiatives
+The result can be:
 
-\- System customization
+- Better maintenance history
+- Improved data quality
+- ximo, IBM watsonx, AWS, Microsoft Azure, and other referenced products remain the property of their respective owners.
 
+---
 
+# Author
 
-Yet maintenance documentation remains one of the most common challenges in Enterprise Asset Management.
-
-
-
-Artificial intelligence offers a new approach.an independent research and development effort intended to explore practical AI applications within Enterprise Asset Management environments.
-
-
-
-IBM Maximo, IBM watsonx, AWS, Microsoft Azure, and other referenced products remain the property of their respective owners.
-
-
-
-\---
-
-
-
-\# Author
-
-
-
-\*\*John Charles Cosper\*\*
-
-
+**John Charles Cosper**
 
 Enterprise Asset Management Consultant  
-
 Maximo Specialist • Reporting Developer • AI Researcher
 
-
-
-\---
-
-
+---
 
 > "The goal is not to make maintenance professionals better at data entry.
-
 >
-
 > The goal is to let maintenance professionals focus on maintenance while AI handles the paperwork."
-

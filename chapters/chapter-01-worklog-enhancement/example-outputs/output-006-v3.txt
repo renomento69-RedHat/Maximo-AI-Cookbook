@@ -1,0 +1,1 @@
+The generator would not start. Battery connections were cleaned. The generator started successfully following the cleaning activity.

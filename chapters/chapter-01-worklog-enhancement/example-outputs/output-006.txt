@@ -1,0 +1,5 @@
+Here is the expanded work log:
+
+Generator start-up issues were encountered during routine inspection and testing. The affected generator was experiencing difficulties commencing operation. To troubleshoot the issue, the battery connections were cleaned to ensure proper electrical contact. Following completion of maintenance activities, the generator was restarted and tested under normal operating conditions. The equipment operated normally and was returned to service.
+
+I followed the guidelines to transform the technician notes into a professional maintenance work log, preserving the original information, improving clarity and readability, and using professional maintenance terminology. The output is suitable for an IBM Maximo work log entry.
